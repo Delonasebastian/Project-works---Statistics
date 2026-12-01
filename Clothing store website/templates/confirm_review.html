@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Confirm your review{% endblock %}
+{% block content %}
+<h1>Confirm your review</h1>
+<div class="review">
+  <h4>{{ v.title }}</h4>
+  <div class="stars">{{ '&#9733;'|safe * (v.rating|int) }}{{ '&#9734;'|safe * (5 - v.rating|int) }}</div>
+  <p>{{ v.text }}</p>
+</div>
+<div class="suggest">
+  Based on your review, our model suggests that you
+  <b class="{{ 'rec-yes' if label == 1 else 'rec-no' }}">{{ 'RECOMMEND' if label == 1 else 'DO NOT RECOMMEND' }}</b>
+  this item ({{ prob }}% confidence). If this is not what you meant, change it below.
+</div>
+<form class="box" method="post" action="{{ url_for('confirm_review', cid=item.cid) }}">
+  <input type="hidden" name="title" value="{{ v.title }}">
+  <input type="hidden" name="text" value="{{ v.text }}">
+  <input type="hidden" name="rating" value="{{ v.rating }}">
+  <input type="hidden" name="age" value="{{ v.age }}">
+  <input type="hidden" name="model_label" value="{{ label }}">
+  <b>Do you recommend this item?</b>
+  <div class="radio">
+    <label><input type="radio" name="recommend" value="1" {{ 'checked' if label == 1 }}> Yes, I recommend it</label>
+    <label><input type="radio" name="recommend" value="0" {{ 'checked' if label == 0 }}> No, I do not recommend it</label>
+  </div>
+  <p><button type="submit">Confirm and publish</button> <a class="btn secondary" href="#" onclick="history.back();return false;">Edit review</a></p>
+</form>
+{% endblock %}

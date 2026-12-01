@@ -1,0 +1,9 @@
+{% set colours = {'Tops':'#8c3b4a','Dresses':'#5b6b9a','Bottoms':'#3f7a6f','Intimate':'#a86a8f','Jackets':'#7a6a4f','Trend':'#c0742f'} %}
+<a class="card" href="{{ url_for('item', cid=it.cid) }}">
+  <div class="thumb" style="background:{{ colours.get(it.dept,'#777') }}">{{ it.cls }}</div>
+  <div class="body">
+    <h3>{{ it.title }}</h3>
+    <div class="muted">{{ it.dept }} &middot; {{ it.cls }}</div>
+    <div class="muted"><span class="stars">&#9733;</span> {{ it.rating }} &middot; {{ it.n }} review{{ '' if it.n == 1 else 's' }} &middot; {{ it.rec_pct }}% recommend</div>
+  </div>
+</a>

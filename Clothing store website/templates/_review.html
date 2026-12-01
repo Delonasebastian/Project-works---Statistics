@@ -1,0 +1,8 @@
+{# Ref: (Pallets) - Jinja filters (safe, int) and expressions used to display the review #}
+<div class="review">
+  <h4><a href="{{ url_for('review_page', rid=rid) }}">{{ r['Title'] }}</a> {% if is_recent(r['Created']) %}<span class="newbadge">NEW</span>{% endif %}</h4>
+  <div><span class="stars">{{ '&#9733;'|safe * (r['Rating']|int) }}{{ '&#9734;'|safe * (5 - r['Rating']|int) }}</span>
+    {% if r['Recommended IND']|int == 1 %}<span class="rec-yes">&#10003; Recommends this item</span>{% else %}<span class="rec-no">&#10007; Does not recommend this item</span>{% endif %}</div>
+  <p>{{ r['Review Text'] }}</p>
+  <div class="muted">{% if r['Age'] is number and r['Age'] == r['Age'] %}Reviewer age {{ r['Age']|int }} &middot; {% endif %}{{ r['Positive Feedback Count']|int }} found this helpful</div>
+</div>

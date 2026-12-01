@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Clothing Store{% endblock %} | LOOM</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<header>
+  <a class="logo" href="{{ url_for('home') }}">LOOM</a>
+  <form class="searchbar" action="{{ url_for('search') }}" method="get">
+    <input type="text" name="q" value="{{ query or '' }}" placeholder="Search clothes, e.g. dress, jeans, sweater">
+    <button type="submit">Search</button>
+  </form>
+</header>
+<main>
+  {% for m in get_flashed_messages() %}<div class="flash">{{ m }}</div>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+<footer>Assignment 3 &middot; Milestone II &middot; s4215559</footer>
+</body></html>

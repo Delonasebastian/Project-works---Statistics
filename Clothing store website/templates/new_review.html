@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Write a review{% endblock %}
+{% block content %}
+<h1>Review: {{ item.title }}</h1>
+<p class="muted">{{ item.desc }}</p>
+{% if errors %}<div class="errors">{% for e in errors %}{{ e }}<br>{% endfor %}</div>{% endif %}
+<form class="box" method="post" action="{{ url_for('new_review', cid=item.cid) }}">
+  <label for="title">Review title</label>
+  <input type="text" id="title" name="title" maxlength="120" value="{{ v.get('title','') }}">
+  <label for="text">Your review</label>
+  <textarea id="text" name="text">{{ v.get('text','') }}</textarea>
+  <label for="rating">Rating</label>
+  <select id="rating" name="rating">
+    <option value="">Choose...</option>
+    {% for i in [5,4,3,2,1] %}<option value="{{ i }}" {{ 'selected' if v.get('rating') == i|string }}>{{ i }} star{{ '' if i == 1 else 's' }}</option>{% endfor %}
+  </select>
+  <label for="age">Your age (optional)</label>
+  <input type="number" id="age" name="age" min="10" max="100" value="{{ v.get('age','') }}">
+  <p><button type="submit">Continue</button> <a class="btn secondary" href="{{ url_for('item', cid=item.cid) }}">Cancel</a></p>
+</form>
+{% endblock %}

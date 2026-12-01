@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ item.title }}{% endblock %}
+{% block content %}
+{% set colours = {'Tops':'#8c3b4a','Dresses':'#5b6b9a','Bottoms':'#3f7a6f','Intimate':'#a86a8f','Jackets':'#7a6a4f','Trend':'#c0742f'} %}
+<p class="muted"><a href="{{ url_for('search', dept=item.dept) }}">{{ item.dept }}</a> / {{ item.cls }}</p>
+<div class="detail">
+  <div class="thumb big" style="background:{{ colours.get(item.dept,'#777') }}">{{ item.cls }}</div>
+  <div>
+    <h1>{{ item.title }}</h1>
+    <p>{{ item.desc }}</p>
+    <p><span class="tag">{{ item.division }}</span><span class="tag">{{ item.dept }}</span><span class="tag">{{ item.cls }}</span></p>
+    <p class="muted">Clothing ID {{ item.cid }}</p>
+    <p><span class="stars">&#9733;</span> <b>{{ item.rating }}</b> average &middot; {{ item.n }} review{{ '' if item.n == 1 else 's' }} &middot; <b>{{ item.rec_pct }}%</b> of reviewers recommend this item</p>
+    <a class="btn" href="{{ url_for('new_review', cid=item.cid) }}">Write a review</a>
+  </div>
+</div>
+<h2>Reviews</h2>
+{% for rid, r in reviews.iterrows() %}{% include "_review.html" %}{% else %}<p class="muted">No reviews yet. Be the first to write one.</p>{% endfor %}
+{% if total_pages > 1 %}
+<div class="pager">
+  {% if page > 1 %}<a href="{{ url_for('item', cid=item.cid, page=page-1) }}">&laquo; Newer</a>{% endif %}
+  <span class="muted">Page {{ page }} of {{ total_pages }}</span>
+  {% if page < total_pages %}<a href="{{ url_for('item', cid=item.cid, page=page+1) }}">Older &raquo;</a>{% endif %}
+</div>
+{% endif %}
+{% endblock %}

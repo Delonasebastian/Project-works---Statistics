@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<h1>Women's clothing, rated by real shoppers</h1>
+<p class="muted">Browse by department or search by keyword.</p>
+<div class="chips">
+  <a href="{{ url_for('search') }}">All items</a>
+  {% for d in departments %}<a href="{{ url_for('search', dept=d) }}">{{ d }}</a>{% endfor %}
+</div>
+<h2>Most reviewed items</h2>
+<div class="grid">{% for it in top %}{% include "_card.html" %}{% endfor %}</div>
+{% endblock %}

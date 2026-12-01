@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Search{% endblock %}
+{% block content %}
+<div class="chips">
+  <a href="{{ url_for('search', q=query) }}" class="{{ '' if dept else 'on' }}">All departments</a>
+  {% for d in departments %}<a href="{{ url_for('search', q=query, dept=d) }}" class="{{ 'on' if d == dept else '' }}">{{ d }}</a>{% endfor %}
+</div>
+<h1 class="count">
+  {% if results %}{{ results|length }} item{{ '' if results|length == 1 else 's' }} matched{% else %}No items matched{% endif %}
+  {% if query %}&ldquo;{{ query }}&rdquo;{% endif %}{% if dept %} in {{ dept }}{% endif %}
+</h1>
+{% if results %}
+<div class="grid">{% for it in results %}{% include "_card.html" %}{% endfor %}</div>
+{% else %}<p class="muted">Try a different keyword such as <a href="{{ url_for('search', q='dress') }}">dress</a>, <a href="{{ url_for('search', q='jeans') }}">jeans</a> or <a href="{{ url_for('search', q='sweater') }}">sweater</a>.</p>{% endif %}
+{% endblock %}

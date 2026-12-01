@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}{{ r['Title'] }}{% endblock %}
+{% block content %}
+<p class="muted">Review of <a href="{{ url_for('item', cid=item.cid) }}">{{ item.title }}</a></p>
+{% include "_review.html" %}
+<p ><a class="btn" href="{{ url_for('item', cid=item.cid) }}">Back to item</a></p>
+<p class="muted">Permanent link: {{ request.url }}</p>
+{% endblock %}
