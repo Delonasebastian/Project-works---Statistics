@@ -1,7 +1,4 @@
-COSC 2020 Advanced Programming fro Data Science
-Assignment 3 - Milestone II: NLP Webbased Data Application (Flask)
-Student number: s4215559
-Student name: Delona Sebastian
+This is a clothing store web application that allows customers to view and check reviews for different clothing items.
 
 How To Run (Mac, Terminal)
 1. cd into this folder (s4215559) 
